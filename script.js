@@ -11,7 +11,7 @@
       number:'04 / 08',
       eyebrow:'INDEPENDENT AI LAB · 2026',
       subtitle:'A read-only banking investigations demo with an inspectable evidence trail.',
-      status:'PUBLIC SOURCE · SYNTHETIC DATA · CI VERIFIED',
+      status:'PUBLIC SOURCE · LIVE DEMO · SYNTHETIC DATA',
       monogram:'TOOLS<br>NOT HYPE',
       problem:'Banking assistants need controlled and auditable ways to investigate accounts, transactions and support cases without making unauthorized changes.',
       role:'This Java 21 and Spring Boot demo uses Spring AI native tool calling with seven read-only tools over fabricated banking records. A separate deterministic mode is available for local testing without a model key.',
@@ -21,10 +21,11 @@
         'Refuse approval and other write requests before model calls. Record structured refusal events without logging the request text or record IDs.',
         'Offer a read-only support-case handoff when a refused approval references an accessible open case. The handoff cannot assign, escalate or approve anything.'
       ],
-      outcome:'The public GitHub repository contains the runnable demo and passing CI tests. The agent uses synthetic records with no bank connection or real customer data. A production service would need authenticated identities and per-request permissions; hosted model behavior must be tested separately.',
+      outcome:'The public GitHub repository contains the runnable demo and passing CI tests. The agent uses synthetic records with no bank connection or real customer data. On Dec 31 the public demo returned real Spring AI tool traces for a synthetic transaction and refused its approval with a read-only case handoff. Free hosting may take time to wake up. A production service would need authenticated identities and per-request permissions.',
       stack:['Java 21','Spring Boot','Spring AI','REST APIs','Tool calling','JUnit'],
       links:[
         {label:'VIEW WORKING SOURCE ↗',url:'https://github.com/raghavbobal1/banking-operations-agent'},
+        {label:'TRY THE LIVE DEMO ↗',url:'https://banking-operations-agent.onrender.com/'},
         {label:'VIEW AUTOMATED TESTS ↗',url:'https://github.com/raghavbobal1/banking-operations-agent/actions'}
       ]
     },
