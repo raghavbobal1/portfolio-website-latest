@@ -6,7 +6,28 @@
     wires:{title:'Wire Services',number:'01 / 08',eyebrow:'BANK OF MONTREAL · ENTERPRISE WORK · 2022 to 2026',subtitle:'Making it easier for customers to save and reuse wire payment details.',status:'PROFESSIONAL WORK · PRODUCTION APPLICATION',monogram:'WIRE<br>SERVICES',problem:'Business customers often had to enter the same beneficiary details again for each payment. The team added a way to save those details and use them again.',role:'I worked on the Angular and TypeScript screens for managing beneficiaries. I built forms and validation, connected the UI to REST APIs and helped fix integration issues before release.',steps:['Built reusable forms with field validation and useful loading and error messages.','Used mock JSON responses while the backend APIs were being built.','Switched to real service integrations and debugged payload mismatches with backend and QA teams.'],outcome:'The feature allowed customers to create, modify and reuse beneficiary details in wire payment workflows.',stack:['Angular','TypeScript','RxJS','REST','Reactive Forms','Jasmine / Karma']},
     security:{title:'Security at scale',number:'02 / 08',eyebrow:'BANK OF MONTREAL · CROSS-TEAM INITIATIVE · 2022 to 2026',subtitle:'Improving secure software delivery across a complex online banking environment.',status:'PROFESSIONAL WORK · CROSS-TEAM REMEDIATION',monogram:'SECURE<br>BY DESIGN',problem:'There were a lot of security findings across different applications. The team had to investigate them and get fixes out without stopping other work.',role:'I investigated security findings, worked on dependency and configuration fixes and helped coordinate remediation across teams. I also helped with backlog and release planning as an interim Product Owner.',steps:['Investigated Java and web application security findings and dependency compatibility.','Troubleshot Gradle builds and SonarQube / CodeQL / CI quality gates.','Coordinated tracking and validation across development, cybersecurity and operations teams.'],outcome:'The wider program tracked more than 1,800 findings. I worked on selected issues, not all of them.',stack:['Java','Gradle','SonarQube','CodeQL','CI/CD','Security remediation']},
     olbb:{title:'OLBB Lite',number:'03 / 08',eyebrow:'BANK OF MONTREAL · ENTERPRISE WORK · 2022 to 2026',subtitle:'A focused online business banking experience for small and medium-sized businesses.',status:'PROFESSIONAL WORK · DIGITAL BANKING',monogram:'BANKING<br>SIMPLIFIED',problem:'Business customers needed streamlined access to common banking functionality without the complexity of the full platform.',role:'I supported Angular and TypeScript features, reusable UI components, state handling with RxJS and NgRx, REST integrations and production release work.',steps:['Structured components around maintainable, reusable UI patterns.','Used reactive state management for data-driven banking screens.','Troubleshot integration defects and supported demonstrations to stakeholders.'],outcome:'Helped deliver a lighter-weight digital banking experience for a business customer segment.',stack:['Angular','TypeScript','RxJS','NgRx','REST APIs','SQL-backed integrations']},
-    agent:{title:'AI Banking Operations Agent',number:'04 / 08',eyebrow:'INDEPENDENT AI LAB · 2026',subtitle:'Exploring how an LLM can call structured tools instead of simply generating text.',status:'CODE PROTOTYPE · BUILD / CLOUD TESTING IN PROGRESS',monogram:'TOOLS<br>NOT HYPE',problem:'Banking assistants need controlled, auditable ways to work with account and support data rather than guessing answers or taking unconstrained actions.',role:'The prototype uses Java and Spring AI with a separate MCP tools service. It explores account lookup and support questions using fake banking data. The full build and deployment still need verification.',steps:['Structure the agent and banking tools as separate Spring services.','Represent tool interactions as typed calls with validation and error handling.','Finish full build verification, cloud configuration and automated end-to-end tests before publishing.'],outcome:'Source-code prototype exists. Live Bedrock operation and deployment have not been validated yet. A public code/demo link will be added after verification.',stack:['Java 21','Spring Boot','Spring AI','MCP','Amazon Bedrock','REST']},
+    agent:{
+      title:'AI Banking Operations Agent',
+      number:'04 / 08',
+      eyebrow:'INDEPENDENT AI LAB · 2026',
+      subtitle:'A read-only banking investigations demo with an inspectable evidence trail.',
+      status:'PUBLIC SOURCE · SYNTHETIC DATA · CI VERIFIED',
+      monogram:'TOOLS<br>NOT HYPE',
+      problem:'Banking assistants need controlled and auditable ways to investigate accounts, transactions and support cases without making unauthorized changes.',
+      role:'This Java 21 and Spring Boot demo uses Spring AI native tool calling with seven read-only tools over fabricated banking records. A separate deterministic mode is available for local testing without a model key.',
+      steps:[
+        'Expose typed lookup and list tools and record the actual tool calls used for an answer.',
+        'Scope REST and tool results to a fictional customer identity on the server. Test a second identity separately.',
+        'Refuse approval and other write requests before model calls. Record structured refusal events without logging the request text or record IDs.',
+        'Offer a read-only support-case handoff when a refused approval references an accessible open case. The handoff cannot assign, escalate or approve anything.'
+      ],
+      outcome:'The public GitHub repository contains the runnable demo and passing CI tests. The agent uses synthetic records with no bank connection or real customer data. A production service would need authenticated identities and per-request permissions; hosted model behavior must be tested separately.',
+      stack:['Java 21','Spring Boot','Spring AI','REST APIs','Tool calling','JUnit'],
+      links:[
+        {label:'VIEW WORKING SOURCE ↗',url:'https://github.com/raghavbobal1/banking-operations-agent'},
+        {label:'VIEW AUTOMATED TESTS ↗',url:'https://github.com/raghavbobal1/banking-operations-agent/actions'}
+      ]
+    },
     rag:{title:'Enterprise Security & Banking RAG',number:'05 / 08',eyebrow:'INDEPENDENT AI LAB · ARCHITECTURE EXPLORATION · 2026',subtitle:'Finding the source, not just generating a confident-sounding answer.',status:'ARCHITECTURE DESIGN · IMPLEMENTATION UPCOMING',monogram:'GROUND<br>THE ANSWER',problem:'Regulated organizations need search and knowledge systems that can point to original evidence rather than relying on unsupported AI responses.',role:'I designed the proposed flow for document ingestion, chunking and embedding, semantic retrieval, grounded generation and answer citations.',steps:['Design a document ingestion pipeline for synthetic banking and security materials.','Plan vector-based retrieval, relevance evaluation and source citations.','Add access controls and human evaluation of answers as the prototype is implemented.'],outcome:"This is still a design. There's no finished app or public demo yet.",stack:['Python','RAG','AWS Bedrock','S3','OpenSearch','Embeddings']},
     incident:{title:'AI Incident & Production Support Agent',number:'06 / 08',eyebrow:'INDEPENDENT AI LAB · ARCHITECTURE EXPLORATION · 2026',subtitle:'A more structured way to investigate production incidents, with humans in control.',status:'ARCHITECTURE DESIGN · IMPLEMENTATION UPCOMING',monogram:'FIND<br>THE CAUSE',problem:'Production incidents create noisy logs and scattered knowledge. An investigation assistant should be able to collect clues without automatically executing unsafe actions.',role:'I mapped a Python-based agent workflow for log analysis, root-cause hypotheses, runbook lookup, investigation history and human review.',steps:['Model ingestion of synthetic traces, errors and incident metadata.','Use retrieval from runbooks to ground suggested next steps.','Require explicit human approval before any remediation action; retain investigation history.'],outcome:'This is an early design, not a working app yet.',stack:['Python','FastAPI','LangGraph','ChromaDB','SQLAlchemy','Human-in-loop']}
     ,
@@ -41,7 +62,7 @@
       number:'08 / 08',
       eyebrow:'PERSONAL BACKEND PROJECT · JAVA / SPRING BOOT · 2026',
       subtitle:'When a client retries a transfer, it should not move the money twice.',
-      status:'LIVE PUBLIC DEMO · POSTGRESQL · CI VERIFIED',
+      status:'PUBLIC SOURCE · POSTGRESQL TESTS · DEMO',
       monogram:'RETRY<br>SAFELY',
       problem:"Sometimes a transfer goes through but the customer doesn't get a confirmation. If the app retries, the API needs to recognize that it's the same payment.",
       role:'Built a Java Spring Boot API and an interactive browser dashboard with synthetic accounts, transfer requests, HTTP responses and retry scenarios. The PostgreSQL profile persists balances, transfers and idempotency records.',
@@ -51,11 +72,11 @@
         'Use BigDecimal for money and a PostgreSQL transaction-scoped advisory lock to serialize demo transfers across instances.',
         'Verified PostgreSQL integration tests for concurrent retries, competing payments and persistence in passing GitHub Actions CI.'
       ],
-      outcome:'The public Render demo runs the Java API and PostgreSQL-backed synthetic ledger. A same-key retry was confirmed live with HTTP 200 and Idempotent-Replayed: true. This is a demonstration, not a production payment system. Render free hosting may need time to wake up.',
+      outcome:'The public demo uses the Java API with in-memory synthetic data; balances may reset when the service restarts. The repository includes a persistent PostgreSQL profile with concurrency tests. This is a demonstration rather than a production payment system. Render free hosting may need time to wake up.',
       stack:['Java 21','Spring Boot','PostgreSQL','Flyway','JDBC','Idempotency','JUnit'],
       links:[
-        {label:'TRY THE LIVE DEMO ↗',url:'https://payment-reliability-demo.onrender.com/'},
         {label:'VIEW WORKING SOURCE ↗',url:'https://github.com/raghavbobal1/payment-reliability-api'},
+        {label:'TRY THE LIVE DEMO ↗',url:'https://payment-reliability-demo.onrender.com/'},
         {label:'VIEW AUTOMATED TESTS ↗',url:'https://github.com/raghavbobal1/payment-reliability-api/actions/workflows/ci.yml'}
       ]
     }
@@ -63,7 +84,7 @@
   const systemModes = {
     banking:{name:'SECURE DIGITAL BANKING',desc:'From customer workflows to dependable integrations.',nodes:['Digital banking UI','REST API contracts','Validation + logic','Secure delivery']},
     security:{name:'APPLICATION SECURITY',desc:'Reduce risk with layers of validation and observable delivery.',nodes:['Application code','Static analysis','Remediation flow','Verified release']},
-    ai:{name:'TOOL-USING AI AGENTS',desc:'Grounded, controlled tools with human oversight.',nodes:['User request','LLM reasoning','MCP tool calls','Reviewed outcome']}
+    ai:{name:'TOOL-USING AI AGENTS',desc:'Grounded, controlled tools with human oversight.',nodes:['User request','Spring AI','Scoped read-only tools','Trace + human review']}
   };
   let activeSystem = 'banking';
   $$('#schematic [data-node]').forEach(node => {const handler=()=>{const idx=+node.dataset.node; const names=systemModes[activeSystem].nodes; $('#mode-desc').textContent=names[idx]+'. '+systemModes[activeSystem].desc;};node.addEventListener('click',handler);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handler();}});});

@@ -92,13 +92,22 @@ class PortfolioTests(unittest.TestCase):
         )
         self.assertTrue((ROOT / "hire-software-developer-toronto.html").is_file())
 
-    def test_five_years_experience_is_consistent(self):
+    def test_bmo_experience_is_consistent(self):
         hiring = (ROOT / "hire-software-developer-toronto.html").read_text(encoding="utf-8")
-        self.assertIn("5 years of experience", hiring)
-        self.assertIn("I have 5 years of software development experience", hiring)
-        self.assertIn("5 years of software development experience", self.html)
-        self.assertNotIn("four years", hiring.lower())
-        self.assertNotIn("4 years", hiring.lower())
+        self.assertIn("about four years at BMO", hiring)
+        self.assertIn("about four years at BMO", self.html)
+        self.assertNotIn("5 years of experience", hiring)
+        self.assertNotIn("5 years of experience", self.html)
+
+    def test_agent_project_links_and_current_architecture(self):
+        hiring = (ROOT / "hire-software-developer-toronto.html").read_text(encoding="utf-8")
+        agent = self.script.split("    agent:{", 1)[1].split("    rag:{", 1)[0]
+        self.assertIn("https://github.com/raghavbobal1/banking-operations-agent", agent)
+        self.assertIn("https://github.com/raghavbobal1/banking-operations-agent", hiring)
+        self.assertIn("seven read-only tools", agent)
+        self.assertIn("read-only support-case handoff", hiring)
+        self.assertNotIn("MCP", agent)
+        self.assertNotIn("Bedrock", agent)
 
     def test_human_readable_project_copy(self):
         files = (

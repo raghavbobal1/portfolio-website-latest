@@ -1,6 +1,6 @@
 # Raghav Bobal
 
-Software developer based in Toronto.
+Software developer targeting Toronto-area roles.
 
 [Portfolio](https://raghavbobal.com/) | [GitHub](https://github.com/raghavbobal1) | [LinkedIn](https://www.linkedin.com/in/ACoAAC4Bcc0BImTOCM6A_5gzhyzdk9VVMSNhSLc)
 
@@ -9,6 +9,10 @@ This is my portfolio website. I wanted one place to show the projects I've worke
 Most of my professional experience is in digital banking at BMO. I've worked on Angular and TypeScript interfaces, API integration and security fixes. I'm also building projects around Java, Spring Boot and AI tools.
 
 ## Projects
+
+**[Banking Operations Agent](https://github.com/raghavbobal1/banking-operations-agent)**
+
+A Java 21 and Spring AI demo with seven read-only tools over synthetic records, customer-scoped lookups, refusal logging and a read-only support-case handoff.
 
 **[Payment Reliability API](https://github.com/raghavbobal1/payment-reliability-api)**
 

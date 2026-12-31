@@ -6,7 +6,7 @@ I want the website to show what actually exists instead of making everything sou
 
 **AI Banking Operations Agent**
 
-There's a Java and Spring AI prototype. I still need to finish testing the tool calls and deployment before calling it a working application.
+The [public repository](https://github.com/raghavbobal1/banking-operations-agent) contains a runnable Java 21 and Spring AI demo with seven read-only tools over synthetic records. CI tests customer-scoped lookups, structured refusal logging and a read-only support-case handoff. Hosted model behavior still needs separate verification.
 
 **Security and Banking RAG**
 
@@ -22,7 +22,7 @@ The website can explain the features I worked on but it shouldn't include source
 
 **Payment Reliability API**
 
-This one has working code and passing tests. It lives in its own [GitHub repository](https://github.com/raghavbobal1/payment-reliability-api). It still uses fake accounts and in memory storage.
+This one has working code and passing tests. It lives in its own [GitHub repository](https://github.com/raghavbobal1/payment-reliability-api). It uses fake accounts. The public demo uses in-memory storage and the source includes a tested PostgreSQL profile.
 
 ## Before adding another project
 
