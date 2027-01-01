@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Desk · Wire review | Raghav Bobal</title>
+<link rel="canonical" href="https://raghavbobal.com/policy-desk/">
+<meta name="description" content="Change a fictional wire by one dollar. Compare dated policies, see when a second reviewer is required and export the evidence. No sign-in needed.">
+<style>*{box-sizing:border-box}
+:root{--ink:#13263b;--sub:#53677a;--border:#dbe2e7;--green:#006255;--tint:#e6f8f2}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1190px;padding:0 34px;margin:auto}
+header{background:#10263b;color:white}
+header .wrap{height:72px}
+.brand,.badge,.line,button,.tabs,.toggles,.toggles label,.shortcuts,summary{display:flex;align-items:center;gap:10px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.8px}
+.badge{color:#c2f6e6;font-size:13px}
+i{background:#78f1c7;width:7px;height:7px;border-radius:50%}
+.line{justify-content:space-between}
+.heading{margin:28px 0 22px}
+h1,h2{margin:0;font-size:34px;letter-spacing:-1.3px;line-height:1.25}
+h2{font-size:20px;letter-spacing:-.55px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{justify-content:center;font-size:14px;font-weight:600;border:1px solid var(--border);padding:0 15px;background:white;border-radius:9px;min-height:43px}
+button:hover{background:#edf4f5}
+button:disabled{opacity:.55;cursor:default}
+.layout{display:grid;grid-template-columns:306px minmax(0,1fr);gap:22px;align-items:start}
+.box{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:0 3px 6px #11243804}
+aside{padding:22px 16px 16px}
+aside>.line{margin:0 5px 17px}
+.counter,.state{display:inline-block;font-weight:650;font-size:12px;padding:4px 9px;border-radius:20px;color:#3f576b;background:#ebf0f4}
+.filters{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#f0f4f6;border-radius:10px}
+.filters button{background:none;border:0;min-height:36px;color:var(--sub)}
+.filters button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1529421b;color:var(--ink)}
+nav{margin-top:14px;display:grid;gap:5px}
+nav button{display:block;width:100%;border-color:transparent;text-align:left;padding:12px 14px;color:var(--sub);font-weight:500;border-radius:12px;font-variant-numeric:tabular-nums}
+nav button[aria-current=true]{background:#effbf7;border-color:#168672;box-shadow:inset 3px 0 #168672}
+strong{display:block;font-size:16px;letter-spacing:-.3px}
+nav strong{margin:4px 0 1px;color:var(--ink)}
+.state{font-size:11px;color:var(--green);background:#d7f3e8}
+.gold{color:#874806;background:#fff0d3}
+.red{color:#a02b38;background:#ffe4e6}
+.kicker,.code{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;color:var(--sub)}
+.bench{padding:25px 28px}
+.bench h2{font-size:25px;margin-top:4px}
+.plain{border:0;color:var(--green);padding:0 6px}
+.pair,.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pair>div{padding:17px 20px;background:#f1f5f8;color:#475d70;border-radius:13px;min-width:0}
+.pair>div+div{background:#12344a;color:#adf6d8}
+.pair .line{font-size:13px}
+.pair .line span{font:13px monospace}
+.number{font-size:clamp(24px,2.2vw,33px);font-weight:650;letter-spacing:-1px;color:var(--ink);overflow-wrap:anywhere;line-height:1.25;margin:5px 0}
+.number small{font-size:15px;letter-spacing:0}
+.day{font-size:13px}
+.pair strong{margin-top:12px;padding-top:11px;border-top:1px solid #768c9e47;color:var(--ink)}
+.pair>div+div :is(.day,.number){color:white}
+.pair>div+div strong{color:#adf6d8}
+.reason{font-size:14px;color:#355263;margin:15px 0;line-height:1.55}
+.fields{grid-template-columns:1fr 1fr auto;align-items:end;margin-top:19px}
+label,.shortcuts{font-size:13px;font-weight:600}
+.fields label{min-width:0}
+.fields input{display:block;width:100%;min-width:0;margin-top:6px;border:1px solid #b4c3cd;padding:0 11px;height:46px;border-radius:9px;background:white;font-size:16px;font-weight:450}
+.primary{height:46px;background:var(--green);color:white;padding:0 22px;border:0}
+.primary:hover{background:#12493f}
+.toggles,.shortcuts{flex-wrap:wrap;gap:5px 20px}
+.toggles{margin:9px 0}
+.toggles label{min-height:40px;cursor:pointer;gap:7px;font-weight:500}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);margin:0}
+.shortcuts{border-top:1px solid var(--border);padding-top:14px;gap:8px}
+.shortcuts b{margin-right:6px}
+.shortcuts button{background:#f0f9f6;color:var(--green);font-size:13px;padding:0 12px;min-height:36px;border-color:#d0eae3}
+.shortcuts button:hover{background:#d8f4ea}
+#notice{color:#8f4104;font-size:14px}
+#notice:empty{display:none}
+.lower{margin-top:18px;padding:0 26px 8px}
+.tabs{border-bottom:1px solid var(--border);gap:22px}
+.tabs button{border-radius:0;border:0;border-bottom:3px solid transparent;padding:0 2px;height:56px;color:var(--sub)}
+.tabs [aria-pressed=true]{color:var(--green);border-color:var(--green)}
+summary{font-size:14px;font-weight:600;min-height:54px;list-style:none;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .state{margin-left:auto}
+summary:after{content:'+';font-size:20px}
+details[open] summary:after{content:'−'}
+details+details{border-top:1px solid var(--border)}
+details p,footer{font-size:13px;color:var(--sub)}
+blockquote{margin:0;border-left:3px solid #4bafa2;padding:10px 16px;background:#f4f8fa}
+.past{width:100%;flex-wrap:wrap;justify-content:space-between;min-height:52px;padding:10px;border:none;text-align:left;font-weight:450}
+.past[aria-current=true]{background:var(--tint)}
+footer a{display:block;margin:12px auto;color:var(--green);font-weight:600}
+footer{text-align:center;margin:26px 0}
+.skip{position:absolute;top:-100px;background:white;padding:12px}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid #2475cd;outline-offset:3px}
+#current{scroll-margin-top:10px;min-width:0}
+@media(max-width:980px){
+.wrap{padding:0 18px}.layout{grid-template-columns:246px minmax(0,1fr);gap:15px}
+.bench,.lower{padding:17px}.lower{padding-top:0}
+.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.primary{grid-column:1/-1}
+}
+@media(max-width:780px){
+.layout{display:block}aside{margin-bottom:15px;padding:14px}
+
+.filters button{font-size:12px;padding:0 10px;min-height:31px}
+.counter{display:none}nav{gap:6px}
+nav button{border-color:var(--border);padding:10px}
+header .wrap{height:58px}.heading{margin:16px 0}
+h1{font-size:26px}.brand{font-size:19px}.badge{font-size:12px}
+#export{font-size:12px;padding:0 10px}
+}
+@media(max-width:510px){
+.wrap{padding:0 10px}.brand svg{width:25px}
+.bench,.lower,aside{padding:13px}.lower{padding-top:0}
+nav strong{font-size:14px}nav button{font-size:12px;padding:8px}
+.state{font-size:10px;padding:3px 6px}
+.kicker,.code{font-size:10px}.line{gap:4px}
+.bench h2{font-size:20px}.pair{gap:6px;margin-top:14px}
+.pair>div{padding:12px 10px}.number{font-size:21px}.number small{display:block;font-size:11px;margin:7px 0 2px}
+.pair strong{font-size:14px}.pair .line,.day{font-size:12px}
+.fields{gap:9px}.fields input{padding:0 6px}
+.shortcuts{gap:5px}.shortcuts button{font-size:12px;padding:0 7px;min-height:42px}.shortcuts b{display:none}
+summary{gap:6px;font-size:13px}.tabs button{font-size:13px}
+}
+@media(max-width:365px){nav .line{display:block}nav .state{margin-left:4px}.heading h1{font-size:22px}}
+@media(max-width:780px){
+aside{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+aside>.line{margin:0}.filters{justify-self:end;margin:0}
+nav{grid-column:1/-1;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav button{min-width:0}
+}
+@media(max-width:365px){
+aside{display:block}.filters{margin:8px 0}.brand{gap:4px;font-size:17px}.badge{font-size:11px}
+}
+
+#notice{margin:0 0 12px}
+#compare[data-pending] .pair>div+div{background:#435465}
+#details>p{font-size:13px;color:var(--sub)}
+@media(max-width:365px){.fields{grid-template-columns:1fr}.shortcuts button{flex:1}}
+.cite{display:flex;flex-wrap:wrap;gap:6px}
+.cite button{color:var(--green);font-size:13px;min-height:36px;padding:0 10px}
+.replay{border-top:1px solid var(--border);margin:14px 0}
+.replay h3{font-size:17px;margin:16px 0 0}
+.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.versions article{padding:14px;background:#f1f5f8;border-radius:10px;font-size:13px}
+.versions strong{margin:5px 0 8px}
+.versions blockquote{padding:0 0 0 10px;background:none}
+.versions p{margin:10px 0 0}
+@media(max-width:580px){.versions{grid-template-columns:1fr}}
+
+.scope,#lookupPanel p,.activity{font-size:13px;color:var(--sub)}
+.scope{margin:0 5px 12px}
+#lookupPanel{padding:18px 0 10px}
+#lookupPanel label{font-size:16px}
+#lookupPanel p{margin:5px 0 12px}
+.queryRow{display:flex;gap:8px}
+.queryRow input{min-width:0;width:100%;border:1px solid #8a9aaa;border-radius:9px;padding:8px 10px;font-size:16px}
+#find{flex:none;background:var(--green);color:white}
+#answer article,#answer>p{margin-top:14px;padding:14px;border-radius:10px;background:#f2f6f8}
+#answer blockquote{padding:6px 10px;margin:10px 0}
+#answer>p{font-size:15px;color:var(--ink);border-left:4px solid #a06615}
+#answer .plain{min-height:40px;text-align:left}
+.next{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;
+  margin-top:12px;border-top:1px solid var(--border);padding-top:8px;color:var(--ink);font-size:14px}
+.next button{padding:0;min-height:40px}
+.activity{padding:12px 0;border-top:1px solid var(--border)}
+@media(max-width:780px){.scope{grid-column:1/-1;grid-row:2;margin:0}}
+@media(max-width:480px){
+.tabs{gap:0;justify-content:space-between;flex-wrap:wrap}
+.tabs button{font-size:12px;padding:0;min-height:44px;height:auto}
+.queryRow{display:grid;grid-template-columns:minmax(0,1fr)}
+.queryRow input{height:46px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#current">Skip to review</a>
+<header><div class="wrap line">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#85f3cc" d="M1 2h19a10 10 0 0 1 0 20H10v-8h10a2 2 0 0 0 0-4H1z"/><path fill="#fff" d="M1 14h6v16H1z"/></svg>Policy Desk</div>
+  <div class="badge"><i></i> Offline simulator</div>
+</div></header>
+<main class="wrap">
+<div class="heading line"><h1>Wire review</h1>
+<button id="export"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v11M5 8l5 5 5-5M2 13v5h16v-5"/></svg> Export evidence</button></div>
+<div class="layout">
+<aside class="box">
+<div class="line"><h2>Case queue</h2><span class="counter" id="count"></span></div>
+<p class="scope">Public samples · Fictional cases only</p>
+<div class="filters"><button id="all" aria-pressed="true">All wires</button><button id="flagged" aria-pressed="false">Flagged</button></div>
+<nav aria-label="Select a wire" id="queue"></nav>
+</aside>
+<div id="current" tabindex="-1">
+<section class="box bench">
+<div class="line"><div><div id="meta" class="kicker"></div><h2 id="title"></h2></div><button class="plain" id="reset">↺ Reset</button></div>
+<div id="compare" aria-live="polite" aria-atomic="true"></div>
+<form id="form">
+<div class="fields">
+<label>Amount (CAD)<input id="amount" aria-describedby="notice" required inputmode="decimal" maxlength="16" autocomplete="off"></label>
+<label>Review date<input id="date" aria-describedby="notice" required type="date" min="2026-01-01" max="9999-12-31"></label>
+<button class="primary">Run checks</button>
+</div>
+<div class="toggles">
+<label><input type="checkbox" id="changed">Changed beneficiary instructions</label>
+<label><input type="checkbox" id="conflict">Self-review</label>
+</div>
+<p id="notice" role="status"></p>
+</form>
+<div class="shortcuts"><b>Try it</b><button id="raise">CAD 10,000</button><button id="nov">Nov 30 · v1</button><button id="dec">Dec 1 · v2</button></div>
+</section>
+<section class="box lower">
+<div class="tabs"><button id="sources" aria-pressed="true">Policy evidence</button><button id="searchTab" aria-pressed="false">Search</button><button id="timeline" aria-pressed="false">History</button></div>
+<section id="lookupPanel" aria-label="Local policy search" hidden>
+  <form id="lookupForm" role="search" autocomplete="off">
+    <label for="question">Search the fictional CAD handbook</label>
+    <p id="context"></p>
+    <div class="queryRow">
+      <input id="question" type="search" maxlength="180" aria-describedby="context privacy" placeholder="When is dual review required?" required>
+      <button id="find" type="submit">Find clause</button>
+    </div>
+    <p id="privacy">Local keyword search. Use fictional inputs only. Questions stay out of history and exports.</p>
+    <div id="examples" class="cite">
+      <button type="button">Second reviewer</button><button type="button">Changed instructions</button>
+      <button type="button">Self-review</button><button type="button">USD cutoff</button>
+    </div>
+  </form>
+  <div id="answer" role="status" aria-atomic="true"></div>
+</section>
+<div id="details"></div>
+</section>
+</div>
+</div>
+<footer><a href="../#work">← Raghav Bobal · Selected work</a>Deterministic offline checks · Fictional cases and policies · No model · No approvals or transfers</footer>
+</main>
+<script type="application/json" id="snapshot">{"cases": [{"amount": "9999.00", "case_id": "WIRE-101", "creator": "maker-01", "currency": "CAD", "independently_verified": false, "instructions_changed": false, "purpose": "Equipment invoice", "review_date": "2026-12-27", "reviewer": null}, {"amount": "10000.00", "case_id": "WIRE-102", "creator": "maker-01", "currency": "CAD", "independently_verified": false, "instructions_changed": false, "purpose": "Lease deposit", "review_date": "2026-12-27", "reviewer": null}, {"amount": "4200.00", "case_id": "WIRE-103", "creator": "maker-01", "currency": "CAD", "independently_verified": false, "instructions_changed": true, "purpose": "Supplier update", "review_date": "2026-12-27", "reviewer": null}, {"amount": "18400.50", "case_id": "WIRE-104", "creator": "maker-01", "currency": "CAD", "independently_verified": false, "instructions_changed": false, "purpose": "Inventory purchase", "review_date": "2026-12-27", "reviewer": "maker-01"}], "editions": [{"clauses": [{"code": "W01", "text": "A wire of CAD 15,000.00 or more requires a second authorized reviewer.", "title": "Independent review"}, {"code": "W02", "text": "When beneficiary instructions change, invalidate any earlier review. Independently verify the new instructions through a registered channel before restarting review, regardless of the amount.", "title": "Changed instructions"}, {"code": "W03", "text": "The creator of a wire cannot act as its reviewer, regardless of the amount.", "title": "Separation of duties"}], "effective": "2026-01-01", "limit": 1500000, "routes": {"000": "Standard review", "001": "Block self-review", "010": "Verify changed instructions", "011": "Block self-review", "100": "Second reviewer required", "101": "Block self-review", "110": "Verify changed instructions", "111": "Block self-review"}, "version": 1}, {"clauses": [{"code": "W01", "text": "A wire of CAD 10,000.00 or more requires a second authorized reviewer.", "title": "Independent review"}, {"code": "W02", "text": "When beneficiary instructions change, invalidate any earlier review. Independently verify the new instructions through a registered channel before restarting review, regardless of the amount.", "title": "Changed instructions"}, {"code": "W03", "text": "The creator of a wire cannot act as its reviewer, regardless of the amount.", "title": "Separation of duties"}], "effective": "2026-12-01", "limit": 1000000, "routes": {"000": "Standard review", "001": "Block self-review", "010": "Verify changed instructions", "011": "Block self-review", "100": "Second reviewer required", "101": "Block self-review", "110": "Verify changed instructions", "111": "Block self-review"}, "version": 2}], "search": {"aliases": {"2nd": "second", "additional": "second", "approver": "reviewer", "changed": "change", "changes": "change", "confirm": "verify", "created": "creator", "cutoff": "second", "dual": "second", "duty": "duties", "instruction": "instructions", "limit": "second", "maker": "creator", "own": "creator", "previous": "earlier", "prior": "earlier", "recipient": "beneficiary", "restart": "restarting", "reviewers": "reviewer", "self": "creator", "threshold": "second", "two": "second", "updated": "change", "verification": "verify"}, "editions": {"1": {"documents": [{"code": "W01", "distinct": ["authorized", "independent", "second", "w01"], "weights": {"authorized": 2, "independent": 3, "reviewer": 1, "second": 2, "w01": 22}}, {"code": "W02", "distinct": ["beneficiary", "change", "channel", "earlier", "independently", "instructions", "invalidate", "registered", "restarting", "verify", "w02"], "weights": {"amount": 1, "beneficiary": 2, "change": 3, "channel": 2, "earlier": 2, "independently": 2, "instructions": 3, "invalidate": 2, "registered": 2, "restarting": 2, "verify": 2, "w02": 22}}, {"code": "W03", "distinct": ["creator", "duties", "separation", "w03"], "weights": {"amount": 1, "creator": 2, "duties": 3, "reviewer": 1, "separation": 3, "w03": 22}}], "effective": "2026-01-01", "vocabulary": ["about", "above", "acting", "after", "allowed", "am", "amount", "amounts", "another", "apply", "approval", "approve", "approved", "are", "at", "authorized", "be", "below", "beneficiary", "both", "by", "canadian", "case", "change", "channel", "check", "checks", "could", "creator", "day", "did", "different", "dollar", "dollars", "duties", "earlier", "effective", "equal", "exactly", "extra", "find", "from", "get", "has", "have", "if", "independent", "independently", "instructions", "invalidate", "invalidated", "maker", "me", "minimum", "must", "my", "need", "needed", "needs", "no", "not", "now", "old", "one", "only", "our", "over", "payment", "payments", "person", "please", "registered", "require", "required", "restarting", "reviewer", "rule", "rules", "same", "second", "send", "separation", "should", "show", "someone", "still", "supplier", "than", "that", "their", "this", "under", "verification", "verify", "w01", "w02", "w03", "was", "we", "were", "which", "who", "why", "will", "would", "you", "your"]}, "2": {"documents": [{"code": "W01", "distinct": ["authorized", "independent", "second", "w01"], "weights": {"authorized": 2, "independent": 3, "reviewer": 1, "second": 2, "w01": 22}}, {"code": "W02", "distinct": ["beneficiary", "change", "channel", "earlier", "independently", "instructions", "invalidate", "registered", "restarting", "verify", "w02"], "weights": {"amount": 1, "beneficiary": 2, "change": 3, "channel": 2, "earlier": 2, "independently": 2, "instructions": 3, "invalidate": 2, "registered": 2, "restarting": 2, "verify": 2, "w02": 22}}, {"code": "W03", "distinct": ["creator", "duties", "separation", "w03"], "weights": {"amount": 1, "creator": 2, "duties": 3, "reviewer": 1, "separation": 3, "w03": 22}}], "effective": "2026-12-01", "vocabulary": ["about", "above", "acting", "after", "allowed", "am", "amount", "amounts", "another", "apply", "approval", "approve", "approved", "are", "at", "authorized", "be", "below", "beneficiary", "both", "by", "canadian", "case", "change", "channel", "check", "checks", "could", "creator", "day", "did", "different", "dollar", "dollars", "duties", "earlier", "effective", "equal", "exactly", "extra", "find", "from", "get", "has", "have", "if", "independent", "independently", "instructions", "invalidate", "invalidated", "maker", "me", "minimum", "must", "my", "need", "needed", "needs", "no", "not", "now", "old", "one", "only", "our", "over", "payment", "payments", "person", "please", "registered", "require", "required", "restarting", "reviewer", "rule", "rules", "same", "second", "send", "separation", "should", "show", "someone", "still", "supplier", "than", "that", "their", "this", "under", "verification", "verify", "w01", "w02", "w03", "was", "we", "were", "which", "who", "why", "will", "would", "you", "your"]}}, "generic": ["a", "act", "an", "and", "any", "as", "before", "cad", "can", "cannot", "do", "does", "for", "how", "i", "in", "is", "it", "its", "more", "new", "of", "on", "or", "policy", "regardless", "requires", "review", "the", "through", "to", "what", "when", "wire", "wires", "with"], "maxQuery": 180}}</script>
+<script>// Parse bounded integer cents. No floating point comparisons or round-to-fit.
+function cents(value) {
+  if (typeof value !== "string" || !/^(?:[0-9]{1,10}|[1-9][0-9]{0,2}(?:,[0-9]{3}){1,3})(?:\.[0-9]{1,2})?$/.test(value)) return null
+  const [dollars, fraction = ''] = value.replaceAll(',', '').split('.')
+  const n = Number(dollars + fraction.padEnd(2, '0'))
+  return n > 0 && n <= 999999999999 ? n : null
+}
+function check(editions, draft) {
+  const edition = editions.findLast(e => e.effective <= draft.date)
+  if (!edition || !Number.isSafeInteger(draft.amount) || draft.amount < 1 ||
+      draft.amount > 999999999999 || typeof draft.changed !== 'boolean' ||
+      typeof draft.conflict !== 'boolean' || !/^\d{4}-\d{2}-\d{2}$/.test(draft.date) ||
+      !Number.isFinite(Date.parse(draft.date)) ||
+      new Date(draft.date).toISOString().slice(0,10) !== draft.date) throw Error('Invalid scenario')
+  const hits = [draft.amount >= edition.limit, draft.changed, draft.conflict]
+  const route = edition.routes[hits.map(Number).join('')]
+  if (!route) throw Error('Missing policy route')
+  return {...draft, version: edition.version, effective: edition.effective,
+    threshold: edition.limit, outcome: route, findings: hits.map((triggered, i) => {
+      const clause = edition.clauses.find(c => c.code === 'W0' + (i+1))
+      if (!clause?.text) throw Error('Missing clause')
+      return {...clause, triggered}
+    })}
+}
+
+// The export contains terms and weights only. Quotes always come from checked findings.
+function lookup(index, review, input) {
+  const empty = status => ({status, hits: []})
+  if (typeof input !== 'string' || !input.trim() || input.length > index.maxQuery)
+    return empty('invalid')
+  const normalized = input.normalize('NFKC').toLowerCase().replaceAll('c$', 'cad ')
+    .replace(/\b([0-9]+)k\b/g, '$1')
+  if (/\b(?:approve|authorize|release|transfer|send|execute)\b/.test(normalized))
+    return empty('read_only')
+  if (/\bwire[ -]?\d{3,}\b/.test(normalized)) return empty('case_reference')
+  if (/\p{Sc}/u.test(normalized) ||
+      [...normalized].some(c => c.codePointAt(0)>127 && /[\p{L}\p{M}\p{N}\p{C}]/u.test(c)))
+    return empty('unsupported')
+  const words = normalized.match(/[a-z0-9]+/g) || []
+  const wanted = new Set(words.filter(w => !/^\d+$/.test(w) && !index.generic.includes(w))
+    .map(w => Object.hasOwn(index.aliases,w) ? index.aliases[w] : w))
+  const edition = index.editions[review.version]
+  if (!edition || edition.effective !== review.effective) return empty('missing')
+  if ([...wanted].some(w => !edition.vocabulary.includes(w))) return empty('unsupported')
+  const hits = []
+  for (const doc of edition.documents) {
+    const clause = review.findings.find(c => c.code === doc.code)
+    if (!clause?.text) return empty('missing')
+    if (!doc.distinct.some(w => wanted.has(w))) continue
+    let score = 0
+    for (const [term,weight] of Object.entries(doc.weights)) {
+      if (wanted.has(term)) score += weight
+    }
+    hits.push({code:doc.code, score})
+  }
+  hits.sort((a,b) => b.score-a.score || a.code.localeCompare(b.code))
+  return {status:hits.length ? 'matched' : 'no_match', hits}
+}
+
+const $ = id => document.getElementById(id)
+const {cases, editions, search: index} = JSON.parse($('snapshot').textContent)
+const money = n => (n / 100).toLocaleString('en-CA', {minimumFractionDigits:2, maximumFractionDigits:2})
+const day = d => new Date(d).toLocaleDateString('en-CA', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+const safe = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const run = draft => check(editions, draft)
+const original = c => run({date:c.review_date, amount:cents(c.amount),
+  changed:c.instructions_changed, conflict:c.creator === c.reviewer})
+const flagged = r => r.findings.some(f => f.triggered)
+let selected, base, scenario, historyRows, onlyFlags = false, view = 'sources'
+
+let activity = []
+function drawQueue() {
+  const rows = cases.filter(c => !onlyFlags || flagged(original(c)))
+  $('all').setAttribute('aria-pressed', !onlyFlags)
+  $('flagged').setAttribute('aria-pressed', onlyFlags)
+  $('count').textContent = rows.length
+  $('queue').innerHTML = rows.map(c => {
+    const r = original(c)
+    const state = r.conflict ? 'Blocked' : r.changed ? 'Verify' : flagged(r) ? 'Dual review' : 'Standard'
+    return '<button data-id="'+c.case_id+'" aria-current="'+(c===selected)+'">'+
+      '<span class="line"><span class="kicker">'+c.case_id+'</span><span class="state '+(r.conflict?'red':flagged(r)?'gold':'')+'">'+state+'</span></span>'+
+      '<strong>'+safe(c.purpose)+'</strong>CAD '+money(r.amount)+'</button>'
+  }).join('')
+}
+function filter(on) {
+  onlyFlags = on
+  if (on && !flagged(base)) select(cases.find(c => flagged(original(c))))
+  else drawQueue()
+}
+function select(c) {
+  selected = c
+  base = scenario = original(c)
+  historyRows = [base]
+  activity = []
+  view = 'sources'
+  $('meta').textContent = c.case_id+'  /  CAD wire'
+  $('title').textContent = c.purpose
+  if ($('server')) $('server').href = '/?case_id='+encodeURIComponent(c.case_id)
+  drawQueue()
+  paint()
+}
+function narrative(r) {
+  const lines = []
+  if (r.amount !== base.amount) lines.push('Amount '+(r.amount>base.amount?'raised':'lowered')+' by CAD '+money(Math.abs(r.amount-base.amount))+'.')
+  if (r.threshold !== base.threshold) lines.push('The threshold moved from CAD '+money(base.threshold)+' to CAD '+money(r.threshold)+'.')
+  if (r.date !== base.date && r.threshold === base.threshold) lines.push('The date changed within the same policy version.')
+  if (!r.conflict && base.conflict) lines.push('The reviewer conflict was removed.')
+  if (!r.changed && base.changed) lines.push('The scenario uses unchanged instructions.')
+  if (r.conflict) lines.push('The creator is the reviewer. Reassign this case.')
+  if (r.changed) lines.push('Discard any prior review. Verify changed instructions independently through a registered channel before restarting.')
+  const high = r.findings[0].triggered
+  lines.push(high ? 'The amount meets or exceeds the CAD '+money(r.threshold)+' threshold for a second reviewer.' :
+    'The amount is below CAD '+money(r.threshold)+'. Amount alone does not require a second reviewer. This is not an approval.')
+  return lines.join(' ')
+}
+// Hold every input except the review date fixed, even on a changed wire.
+function replay(r) {
+  const rows = ['2026-11-30','2026-12-01'].map(date =>
+    run({date, amount:r.amount, changed:r.changed, conflict:r.conflict}))
+  return '<section class="replay" aria-label="W01 policy comparison">'+
+    '<h3>Same wire, two policies</h3><p>CAD '+money(r.amount)+
+    ' · Only the date changes. Other checks still apply.</p><div class="versions">'+
+    rows.map(row => '<article><b>'+day(row.date)+' · v'+row.version+'/W01</b>'+
+      '<strong>'+(row.findings[0].triggered?'Second reviewer required':'Below threshold')+
+      '</strong><blockquote>'+safe(row.findings[0].text)+'</blockquote>'+
+      '<p>Effective '+day(row.effective)+'</p></article>').join('')+
+    '</div><p>Below threshold means no second reviewer by amount alone. This is not an approval.</p></section>'
+}
+function card(title,r) {
+  return '<div><div class="line"><b>'+title+'</b><span>v'+r.version+'</span></div>'+
+    '<div class="number"><small>CAD</small> '+money(r.amount)+'</div>'+
+    '<div class="day">'+day(r.date)+'</div><strong>'+safe(r.outcome)+'</strong></div>'
+}
+function paint() {
+  $('amount').value = money(scenario.amount)
+  $('date').value = scenario.date
+  $('changed').checked = scenario.changed
+  $('conflict').checked = scenario.conflict
+  $('notice').textContent = ''
+  clearLookup()
+  $('searchTab').disabled = false
+  $('export').disabled = false
+  $('compare').removeAttribute('data-pending')
+  $('compare').innerHTML = '<div class="pair">'+card('Original',base)+card('Scenario',scenario)+'</div>'+
+    '<div class="reason">'+safe(narrative(scenario))+'</div>'+
+    '<div class="cite">'+scenario.findings.filter(f=>f.triggered || f.code==='W01').map(f=>
+      '<button type="button" data-source="'+f.code+'">View v'+scenario.version+'/'+f.code+' ↓</button>'
+    ).join('')+'</div>'+
+    '<div class="next"><span><b>Next step</b> · '+nextStep(scenario)+'</span>'+
+    '<button type="button" class="plain" id="ask">Search policy ↓</button></div>'
+  details()
+}
+function nextStep(r) {
+  if (r.conflict) return 'Assign a different reviewer first.'
+  if (r.changed) return 'Verify independently, then restart review.'
+  if (r.findings[0].triggered) return 'Route to a second authorized reviewer.'
+  return 'Continue standard review. No approval granted.'
+}
+function clearLookup() {
+  $('question').value = ''
+  $('answer').replaceChildren()
+}
+function switchView(name) {
+  view = name
+  details()
+  if (view === 'searchTab') $('question').focus()
+}
+function details() {
+  for (const id of ['sources','timeline','searchTab'])
+    $(id).setAttribute('aria-pressed', id === view)
+  $('timeline').textContent = 'History ('+historyRows.length+')'
+  $('lookupPanel').hidden = view !== 'searchTab'
+  $('details').hidden = view === 'searchTab'
+  if (view === 'searchTab') {
+    $('context').textContent = selected.case_id+' · '+day(scenario.date)+' · v'+scenario.version+
+      ' · Results explain the checked case. They cannot change it.'
+    $('details').replaceChildren()
+    return
+  }
+  if (view === 'timeline') {
+    $('details').innerHTML = '<p>Choose a run to replay it. Switching cases or resetting clears this history. Only the original and last 29 runs are kept.</p>' + historyRows.map((r,i) =>
+      '<button class="past" data-step="'+i+'" aria-current="'+(scenario===r)+'"><span>'+
+      (i ? 'v'+r.version : 'Original')+' · '+day(r.date)+' · CAD '+money(r.amount)+
+      (r.changed?' · Changed instructions':'')+(r.conflict?' · Self-review':'')+'</span><b>'+safe(r.outcome)+' ↗</b></button>'
+    ).reverse().join('') + (activity.length ?
+      '<section class="activity"><b>Policy lookups · Last 10 for this case</b><ol>'+
+      activity.map(a=>'<li>'+day(a.date)+' · v'+a.version+' · '+safe(a.result)+'</li>').join('')+
+      '</ol>Reset or switch cases to clear. No question text saved.</section>' : '')
+  } else {
+    $('details').innerHTML = scenario.findings.map(f =>
+      '<details id="clause-'+f.code+'"><summary><span class="code">'+f.code+'</span>'+safe(f.title)+'<span class="state '+(f.triggered?'gold':'')+'">'+
+      (f.triggered?'Triggered':'Clear')+'</span></summary><blockquote>'+safe(f.text)+'</blockquote>'+
+      '<p>Wire handbook v'+scenario.version+' · Effective '+day(scenario.effective)+'</p>'+
+      (f.code==='W01' ? replay(scenario) : '')+'</details>'
+    ).join('')
+  }
+}
+function pending(message) {
+  clearLookup()
+  $('searchTab').disabled = true
+  $('ask').disabled = true
+  if (view === 'searchTab') switchView('sources')
+  $('export').disabled = true
+  $('notice').textContent = message
+  $('compare').setAttribute('data-pending','')
+}
+function apply() {
+  const amount = cents($('amount').value)
+  if (amount===null) {
+    pending('Enter CAD 0.01 to 9,999,999,999.99 with at most two decimal places. The last result is still shown.')
+    return
+  }
+  const date = $('date').value
+  if (!$('date').validity.valid || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    pending('Choose a date on or after January 1, 2026. The last result is still shown.')
+    return
+  }
+  scenario = run({amount,date,changed:$('changed').checked,conflict:$('conflict').checked})
+  historyRows.push(scenario)
+  if (historyRows.length > 30) historyRows.splice(1,1)
+  view = 'sources'
+  paint()
+}
+function openClause(code) {
+  if (view !== 'sources') switchView('sources')
+  const clause = $('clause-'+code)
+  clause.open = true
+  clause.querySelector('summary').focus()
+  clause.scrollIntoView({block:'start'})
+}
+$('compare').onclick = event => {
+  if (event.target.id === 'ask') switchView('searchTab')
+  const source = event.target.closest('[data-source]')
+  if (source) openClause(source.dataset.source)
+}
+const feedback = {
+  invalid: 'Enter a policy question of up to 180 characters.',
+  read_only: 'Read only. This simulator cannot approve or send a wire.',
+  case_reference: 'Select a case in the queue. Search only reads handbook clauses.',
+  unsupported: 'No supporting clause. This handbook only covers the three fictional CAD controls.',
+  no_match: 'No unique match. Try a clause code or choose a topic above.',
+  missing: 'Evidence unavailable. Check the policy edition before continuing.'
+}
+function findPolicy() {
+  if (view !== 'searchTab' || $('export').disabled) return
+  const result = lookup(index, scenario, $('question').value)
+  const message = feedback[result.status]
+  const answer = $('answer')
+  answer.replaceChildren()
+  activity.unshift({date:scenario.date, version:scenario.version,
+    result:message || result.hits.map(h=>h.code).join(', ')})
+  activity.length = Math.min(10, activity.length)
+  if (message) {
+    const note = document.createElement('p')
+    note.textContent = message + ' Review unchanged. ' + nextStep(scenario)
+    answer.append(note)
+    return
+  }
+  for (const hit of result.hits) {
+    const f = scenario.findings.find(c=>c.code===hit.code)
+    const row = document.createElement('article')
+    row.innerHTML = '<strong>v'+scenario.version+'/'+f.code+' · '+safe(f.title)+'</strong>'+
+      '<p>Effective '+day(scenario.effective)+' · '+(f.triggered?'Triggered':'Not triggered')+
+      ' on this scenario</p><blockquote>'+safe(f.text)+'</blockquote>'+
+      '<button class="plain">Open '+f.code+' evidence ↓</button>'
+    row.querySelector('button').onclick = () => openClause(f.code)
+    answer.append(row)
+  }
+}
+$('lookupForm').onsubmit = event => { event.preventDefault(); findPolicy() }
+$('question').oninput = () => $('answer').replaceChildren()
+$('examples').onclick = event => {
+  const topic = event.target.closest('button')
+  if (topic) {
+    $('question').value = topic.textContent
+    findPolicy()
+  }
+}
+$('queue').onclick = event => {
+  const button = event.target.closest('[data-id]')
+  if (!button) return
+  select(cases.find(c => c.case_id===button.dataset.id))
+  $('current').focus({preventScroll:true})
+  if (matchMedia('(max-width:780px)').matches) $('current').scrollIntoView()
+}
+$('all').onclick = () => filter(false)
+$('flagged').onclick = () => filter(true)
+$('reset').onclick = () => select(selected)
+$('form').oninput = () => pending('Edits pending. Run checks to update the comparison.')
+$('form').onsubmit = event => {event.preventDefault(); apply()}
+$('raise').onclick = () => {$('amount').value='10000'; apply()}
+$('nov').onclick = () => {$('date').value='2026-11-30'; apply()}
+$('dec').onclick = () => {$('date').value='2026-12-01'; apply()}
+for (const id of ['sources','timeline','searchTab']) $(id).onclick = () => switchView(id)
+$('details').onclick = event => {
+  const step = event.target.closest('[data-step]')
+  if (!step) return
+  scenario = historyRows[Number(step.dataset.step)]
+  view = 'sources'
+  paint()
+  $('current').focus()
+}
+$('export').onclick = () => {
+  const data = {format:'policy-desk/1', mode:'fictional offline simulation',
+    currency:'CAD',amountUnit:'cents',caseId:selected.case_id,
+    active:historyRows.indexOf(scenario), history:historyRows}
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  a.download = selected.case_id+'-evidence.json'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+select(cases.find(c => c.case_id === location.hash.slice(1)) || cases[0])
+</script>
+</body>
+</html>

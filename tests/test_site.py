@@ -59,6 +59,8 @@ class PortfolioTests(unittest.TestCase):
             if url.startswith(("http:", "https:", "mailto:", "tel:", "#", "data:")):
                 continue
             name = url.split("#", 1)[0].split("?", 1)[0]
+            if name.endswith("/"):
+                name += "index.html"
             self.assertTrue((ROOT / name).is_file(), f"Missing {name}")
 
     def test_bobal_app_and_github_link(self):
@@ -109,6 +111,19 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotIn("MCP", agent)
         self.assertNotIn("Bedrock", agent)
 
+    def test_policy_desk_is_playable_from_both_pages(self):
+        hiring = (ROOT / "hire-software-developer-toronto.html").read_text(encoding="utf-8")
+        project = self.script.split("    rag:{", 1)[1].split("    incident:{", 1)[0]
+        for page in (self.html, hiring):
+            self.assertIn('href="policy-desk/"', page)
+        for entry in (project, hiring):
+            self.assertIn("https://github.com/raghavbobal1/security-banking-rag", entry)
+        self.assertIn("url:'policy-desk/'", project)
+        self.assertNotIn("IMPLEMENTATION UPCOMING", project)
+        demo = Markup()
+        demo.feed((ROOT / "policy-desk/index.html").read_text(encoding="utf-8"))
+        self.assertTrue({"raise", "nov", "dec", "export", "question", "snapshot"} <= demo.ids)
+
     def test_human_readable_project_copy(self):
         files = (
             "README.md", "docs/PROJECTS.md", "docs/DEPLOYMENT.md",
@@ -151,7 +166,8 @@ class PortfolioTests(unittest.TestCase):
                      "bobal-language-learning-app.html"):
             with self.subTest(page=page):
                 self.assertTrue((ROOT / page).is_file())
-        self.assertEqual(len(urls), 3)
+        self.assertEqual(len(urls), 4)
+        self.assertIn("https://raghavbobal.com/policy-desk/", urls)
         self.assertIn("hire-software-developer-toronto.html", sitemap)
         self.assertIn("bobal-language-learning-app.html", sitemap)
         self.assertIn("Sitemap:", (ROOT / "robots.txt").read_text(encoding="utf-8"))

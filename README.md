@@ -10,6 +10,10 @@ Most of my professional experience is in digital banking at BMO. I've worked on 
 
 ## Projects
 
+**[Policy Desk](https://raghavbobal.com/policy-desk/)**
+
+Change a fictional wire by one dollar, compare two editions of a policy and export the supporting clauses. The demo runs in the browser. The [source](https://github.com/raghavbobal1/security-banking-rag) includes the FastAPI service, Python rules and browser tests.
+
 **[Banking Operations Agent](https://github.com/raghavbobal1/banking-operations-agent)**
 
 A Java 21 and Spring AI demo with seven read-only tools over synthetic records, customer-scoped lookups, refusal logging and a read-only support-case handoff.
